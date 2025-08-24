@@ -1,0 +1,20 @@
+﻿@model IEnumerable<abcretailapp.Models.PlacedOrderEntity>
+<h3>Placed Orders</h3>
+<table class="table table-striped">
+    <thead>
+        <tr><th>When (UTC)</th><th>Customer</th><th>Product</th><th>Qty</th><th>Unit (R)</th><th>Total (R)</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.OrderedUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td>@o.CustomerName</td>
+                <td>@o.ProductName</td>
+                <td>@o.Quantity</td>
+                <td>@o.UnitCost</td>
+                <td>@o.TotalCost</td>
+            </tr>
+        }
+    </tbody>
+</table>

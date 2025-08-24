@@ -1,0 +1,28 @@
+@model IEnumerable<string>
+@{
+    var count = (int?)ViewBag.Count ?? Model.Count();
+}
+
+<h2 class="page-title mb-3">Orders (Queue Peek)</h2>
+
+<div class="d-flex align-items-center gap-3 mb-3">
+    <a asp-action="Create" class="btn btn-primary">Place Order</a>
+    <span class="text-muted">
+        Approximate queue length:
+        <span class="badge bg-secondary">@count</span>
+    </span>
+</div>
+
+<div class="card card-lite shadow-sm">
+    <div class="card-body">
+        <h6 class="text-muted mb-3">Messages (Base64 JSON)</h6>
+        <ul class="list-group list-tight">
+            @foreach (var m in Model)
+            {
+                <li class="list-group-item mono border d-flex align-items-center">
+                    <span class="text-truncate" style="max-width:100%;">@m</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

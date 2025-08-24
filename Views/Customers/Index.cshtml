@@ -1,0 +1,40 @@
+@model IEnumerable<abcretailapp.Models.CustomerEntity>
+
+<h2 class="page-title mb-4">Customers</h2>
+
+<div class="card card-lite shadow-sm">
+    <div class="card-body p-0">
+        <div class="d-flex justify-content-end p-3">
+            <a asp-action="Create" class="btn btn-primary">Add Customer</a>
+        </div>
+
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Region</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Name</td>
+                        <td><a href="mailto:@c.Email">@c.Email</a></td>
+                        <td>@c.Phone</td>
+                        <td>@c.Region</td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@c.RowKey" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@c.RowKey" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

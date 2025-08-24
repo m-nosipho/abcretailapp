@@ -1,0 +1,41 @@
+.card-lite {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.table thead th {
+    background: #111827;
+    color: #fff;
+}
+
+.badge-pill {
+    border-radius: 999px;
+    padding: .35rem .55rem;
+    font-weight: 600;
+}
+
+.img-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.mono {
+    font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+.list-tight .list-group-item {
+    padding: .6rem .9rem;
+}
+
+.footer-light {
+    border-top: 1px solid #eee;
+    color: #6b7280;
+}
+
+.page-title {
+    font-weight: 700;
+    letter-spacing: .2px;
+}

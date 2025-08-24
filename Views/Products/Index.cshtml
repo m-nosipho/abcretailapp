@@ -1,0 +1,56 @@
+@model IEnumerable<abcretailapp.Models.ProductEntity>
+
+<h2 class="page-title mb-4">Products</h2>
+
+<div class="card card-lite shadow-sm">
+    <div class="card-body p-0">
+        <div class="d-flex justify-content-end p-3">
+            <a asp-action="Create" class="btn btn-primary">Add Product</a>
+        </div>
+
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Stock Level</th>
+                    <th>Image</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.Name</td>
+                        <td>R @p.Cost.ToString("N2")</td>
+                        <td>@p.Quantity</td>
+                        <td>
+                            @if (p.Quantity < 5)
+                            {
+                                <span class="badge bg-warning text-dark badge-pill">Low (@p.Quantity)</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success badge-pill">In stock (@p.Quantity)</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(p.ImageUrl))
+                            {
+                                <img class="img-thumb" src="@p.ImageUrl" alt="@p.Name" />
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@p.RowKey" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@p.RowKey" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

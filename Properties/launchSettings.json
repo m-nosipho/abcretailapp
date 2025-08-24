@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "abcretailapp": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:53314;http://localhost:53315"
+    }
+  }
+}
